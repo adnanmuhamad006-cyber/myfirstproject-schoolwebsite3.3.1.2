@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kuis Menulis Kreatif</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #14b8a6 0%, #0d9488 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem;
+        }
+
+        .container {
+            background: white;
+            border-radius: 1.5rem;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            max-width: 700px;
+            width: 100%;
+            padding: 3rem;
+        }
+
+        .intro-screen, .quiz-screen, .result-screen {
+            display: none;
+        }
+
+        .intro-screen.active, .quiz-screen.active, .result-screen.active {
+            display: block;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            color: hsl(172, 76%, 42%);
+            margin-bottom: 0.5rem;
+        }
+
+        .header p {
+            color: #6b7280;
+            font-size: 1.1rem;
+        }
+
+        .intro-content {
+            text-align: center;
+        }
+
+        .intro-icon {
+            width: 100px;
+            height: 100px;
+            margin: 0 auto 2rem;
+            background: linear-gradient(135deg, #14b8a6 0%, #0d9488 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .intro-icon svg {
+            width: 60px;
+            height: 60px;
+            color: white;
+        }
+
+        .intro-text {
+            margin-bottom: 2rem;
+        }
+
+        .intro-text h2 {
+            font-size: 1.8rem;
+            color: #1f2937;
+            margin-bottom: 1rem;
+        }
+
+        .intro-text p {
+            color: #4b5563;
+            line-height: 1.6;
+            margin-bottom: 1rem;
+        }
+
+        .intro-list {
+            text-align: left;
+            background: #f3f4f6;
+            padding: 1.5rem;
+            border-radius: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .intro-list ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .intro-list li {
+            padding: 0.5rem 0;
+            color: #374151;
+            display: flex;
+            align-items: center;
+        }
+
+        .intro-list li:before {
+            content: "✓";
+            color: hsl(172, 76%, 42%);
+            font-weight: bold;
+            margin-right: 0.75rem;
+            font-size: 1.2rem;
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #14b8a6 0%, #0d9488 100%);
+            color: white;
+            border: none;
+            padding: 1rem 2.5rem;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border-radius: 0.75rem;
+            cursor: pointer;
+            transition: transform 0.2s, opacity 0.2s;
+            width: 100%;
+        }
+
+        .btn:hover {
+            opacity: 0.9;
+            transform: translateY(-2px);
+        }
+
+        .quiz-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid #e5e7eb;
+        }
+
+        .question-counter {
+            color: #6b7280;
+            font-weight: 600;
+        }
+
+        .score {
+            color: hsl(172, 76%, 42%);
+            font-weight: 600;
+        }
+
+        .question-box {
+            margin-bottom: 2rem;
+        }
+
+        .question-text {
+            font-size: 1.3rem;
+            color: #1f2937;
+            margin-bottom: 1.5rem;
+            font-weight: 500;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .option {
+            background: #f9fafb;
+            border: 2px solid #e5e7eb;
+            padding: 1rem 1.5rem;
+            border-radius: 0.75rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 1rem;
+        }
+
+        .option:hover {
+            border-color: hsl(172, 76%, 42%);
+            background: #faf5ff;
+        }
+
+        .option.selected {
+            border-color: hsl(172, 76%, 42%);
+            background: #f3e8ff;
+        }
+
+        .option.correct {
+            border-color: #16a34a;
+            background: #dcfce7;
+        }
+
+        .option.wrong {
+            border-color: #dc2626;
+            background: #fee2e2;
+        }
+
+        .option.disabled {
+            cursor: not-allowed;
+            opacity: 0.6;
+        }
+
+        .nav-buttons {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .btn-next {
+            flex: 1;
+        }
+
+        .result-content {
+            text-align: center;
+        }
+
+        .result-icon {
+            width: 120px;
+            height: 120px;
+            margin: 0 auto 2rem;
+            background: linear-gradient(135deg, #14b8a6 0%, #0d9488 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .result-icon svg {
+            width: 70px;
+            height: 70px;
+            color: white;
+        }
+
+        .result-score {
+            font-size: 3rem;
+            color: hsl(172, 76%, 42%);
+            font-weight: bold;
+            margin-bottom: 1rem;
+        }
+
+        .result-message {
+            font-size: 1.5rem;
+            color: #1f2937;
+            margin-bottom: 1rem;
+        }
+
+        .result-detail {
+            color: #6b7280;
+            margin-bottom: 2rem;
+        }
+
+        .result-buttons {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .btn-secondary {
+            background: #6b7280;
+        }
+
+        @media (max-width: 640px) {
+            .container {
+                padding: 2rem;
+            }
+
+            .header h1 {
+                font-size: 2rem;
+            }
+
+            .question-text {
+                font-size: 1.1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Intro Screen -->
+        <div class="intro-screen active" id="introScreen">
+            <div class="header">
+                <h1>Sudah Siap untuk Mengikuti Kuis EYD & Ejaan?</h1>
+                <p>Di kuis ini akan menguji kemampuan anda dalam menerapkan kaidah EYD dengan benar</p>
+            </div>
+            
+            <div class="intro-content">
+                <div class="intro-icon">
+                    <svg class="icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                    </svg>
+                </div>
+
+                <div class="intro-text">
+                    <h2>Selamat Mengerjakan!</h2>
+                    <p>Kuis ini akan menguji pemahaman Anda tentang kaidah Ejaan Yang Disempurnakan (EYD) dalam penulisan Bahasa Indonesia.</p>
+                </div>
+
+                <div class="intro-list">
+                    <ul>
+                        <li>5 soal pilihan ganda</li>
+                        <li>Setiap jawaban benar bernilai 20 poin</li>
+                        <li>Tidak ada batasan waktu</li>
+                        <li>Feedback langsung untuk setiap jawaban</li>
+                    </ul>
+                </div>
+
+                <button class="btn" onclick="startQuiz()">Mulai Kuis</button>
+            </div>
+        </div>
+
+        <!-- Quiz Screen -->
+        <div class="quiz-screen" id="quizScreen">
+            <div class="quiz-header">
+                <span class="question-counter" id="questionCounter">Soal 1 dari 5</span>
+                <span class="score" id="scoreDisplay">Skor: 0</span>
+            </div>
+
+            <div class="question-box">
+                <div class="question-text" id="questionText"></div>
+                <div class="options" id="optionsContainer"></div>
+            </div>
+
+            <div class="nav-buttons">
+                <button class="btn btn-next" id="nextBtn" onclick="nextQuestion()" style="display: none;">Soal Berikutnya</button>
+            </div>
+        </div>
+
+        <!-- Result Screen -->
+        <div class="result-screen" id="resultScreen">
+            <div class="result-content">
+                <div class="result-icon">
+                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                    </svg>
+                </div>
+
+                <div class="result-score" id="finalScore">0/100</div>
+                <div class="result-message" id="resultMessage">Selamat!</div>
+                <div class="result-detail" id="resultDetail"></div>
+
+                <div class="result-buttons">
+                    <button class="btn btn-secondary" onclick="location.href='main.html'">Kembali ke Menu</button>
+                    <button class="btn" onclick="restartQuiz()">Ulangi Kuis</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        var questions = [
+            {
+                question: "Penulisan kata depan yang benar terdapat pada kalimat …",
+                options: [
+                    "Ia pergi kepada pasar.",
+                    "Surat itu dikirim kepada temannya.",
+                    "Ayah bekerja diperusahaan besar.",
+                    "Mereka belajar dirumah."
+                ],
+                correct: 1
+            },
+            {
+                question: "Manakah penulisan yang sesuai dengan EYD?",
+                options: [
+                    "Para siswa-siswi berbaris di lapangan.",
+                    "Para siswa dan siswi berbaris di lapangan.",
+                    "Para siswa siswi berbaris di lapangan",
+                    "Para siswa/siswi berbaris di lapangan."
+                ],
+                correct: 2
+            },
+            {
+                question: "Penulisan huruf kapital yang tepat terdapat pada kalimat …",
+                options: [
+                    "Kami berkunjung ke rumah Kakek di Bandung.",
+                    "Kami berkunjung ke Rumah Kakek di bandung.",
+                    "Kami berkunjung ke Rumah kakek di Bandung.",
+                    "Kami berkunjung ke rumah kakek di bandung."
+                ],
+                correct: 1
+            },
+            {
+                question: "Manakah penulisan kata ulang yang benar?",
+                options: [
+                    "Anak anak bermain di taman.",
+                    "Anak-anak bermain di taman.",
+                    "Anak – anak bermain di taman.",
+                    "Anak–anak bermain di taman."
+                ],
+                correct: 1
+            },
+            {
+                question: "Manakah penulisan gabungan kata yang benar menurut EYD?",
+                options: [
+                    "kerja sama",
+                    "kerjasama",
+                    "kerja-sama",
+                    "bekerjasama"
+                ],
+                correct: 1
+            },
+            
+        ];
+
+        var currentQuestion = 0;
+        var score = 0;
+        var selectedAnswer = -1;
+
+        function startQuiz() {
+            document.getElementById('introScreen').classList.remove('active');
+            document.getElementById('quizScreen').classList.add('active');
+            loadQuestion();
+        }
+
+        function loadQuestion() {
+            if (currentQuestion >= questions.length) {
+                showResults();
+                return;
+            }
+
+            var q = questions[currentQuestion];
+            document.getElementById('questionCounter').textContent = 'Soal ' + (currentQuestion + 1) + ' dari ' + questions.length;
+            document.getElementById('questionText').textContent = q.question;
+            document.getElementById('scoreDisplay').textContent = 'Skor: ' + score;
+            
+            var optionsContainer = document.getElementById('optionsContainer');
+            optionsContainer.innerHTML = '';
+            
+            for (var i = 0; i < q.options.length; i++) {
+                var option = document.createElement('div');
+                option.className = 'option';
+                option.textContent = q.options[i];
+                option.setAttribute('data-index', i);
+                option.onclick = function() {
+                    selectAnswer(this);
+                };
+                optionsContainer.appendChild(option);
+            }
+            
+            selectedAnswer = -1;
+            document.getElementById('nextBtn').style.display = 'none';
+        }
+
+        function selectAnswer(element) {
+            var options = document.querySelectorAll('.option');
+            var isDisabled = element.classList.contains('disabled');
+            
+            if (isDisabled) return;
+            
+            var answerIndex = parseInt(element.getAttribute('data-index'));
+            selectedAnswer = answerIndex;
+            
+            var correctAnswer = questions[currentQuestion].correct;
+            
+            for (var i = 0; i < options.length; i++) {
+                options[i].classList.add('disabled');
+            }
+            
+            if (answerIndex === correctAnswer) {
+                element.classList.add('correct');
+                score += 20;
+                document.getElementById('scoreDisplay').textContent = 'Skor: ' + score;
+            } else {
+                element.classList.add('wrong');
+                options[correctAnswer].classList.add('correct');
+            }
+            
+            document.getElementById('nextBtn').style.display = 'block';
+        }
+
+        function nextQuestion() {
+            currentQuestion++;
+            loadQuestion();
+        }
+
+        function showResults() {
+            document.getElementById('quizScreen').classList.remove('active');
+            document.getElementById('resultScreen').classList.add('active');
+            
+            document.getElementById('finalScore').textContent = score + '/100';
+            
+            var message = '';
+            var detail = '';
+            
+            if (score >= 90) {
+                message = 'Luar Biasa!';
+                detail = 'Anda memiliki pemahaman yang sangat baik tentang menulis kreatif!';
+            } else if (score >= 70) {
+                message = 'Bagus Sekali!';
+                detail = 'Anda sudah memahami banyak konsep menulis kreatif dengan baik.';
+            } else if (score >= 50) {
+                message = 'Cukup Baik!';
+                detail = 'Anda perlu mempelajari lebih lanjut tentang teknik menulis kreatif.';
+            } else {
+                message = 'Terus Belajar!';
+                detail = 'Jangan menyerah! Perbanyak latihan menulis dan baca lebih banyak referensi.';
+            }
+            
+            document.getElementById('resultMessage').textContent = message;
+            document.getElementById('resultDetail').textContent = detail;
+        }
+
+        function restartQuiz() {
+            currentQuestion = 0;
+            score = 0;
+            selectedAnswer = -1;
+            document.getElementById('resultScreen').classList.remove('active');
+            document.getElementById('introScreen').classList.add('active');
+        }
+    </script>
+</body>
+</html>

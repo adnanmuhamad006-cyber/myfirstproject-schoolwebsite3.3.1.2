@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Forum diskusi</title>
+    <link rel="stylesheet" href="forum.diskusi.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Sidebar Kiri -->
+        <div class="sidebar">
+            <div class="sidebar-header">
+                <h1>Forum Diskusi Santri</h1>
+                <div class="search-box">
+                    <span class="search-icon">🔍</span>
+                    <input type="text" id="searchInput" placeholder="Cari pengajar...">
+                </div>
+            </div>
+            <div class="pengajar-list" id="pengajarList"></div>
+        </div>
+
+        <!-- Chat Area -->
+        <div class="chat-area">
+            <div class="chat-header">
+                <div class="chat-header-info">
+                    <div class="chat-header-avatar" id="chatHeaderAvatar">👨‍🏫</div>
+                    <div class="chat-header-text">
+                        <h2 id="chatHeaderName">Ustadz Ahmad Fauzi</h2>
+                        <p id="chatHeaderSubject">Fiqih</p>
+                    </div>
+                </div>
+                <div class="chat-actions">
+                    <button title="Panggilan Suara">📞</button>
+                    <button title="Panggilan Video">📹</button>
+                    <button title="Menu">⋮</button>
+                </div>
+            </div>
+            <div class="messages-area" id="messagesArea"></div>
+            <div class="input-area">
+                <input type="text" id="messageInput" placeholder="Ketik pesan...">
+                <button class="send-button" id="sendButton">
+                    <span>📤</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+
+    <script src="forum.diskusi.js"></script>
+</body>
+</html>

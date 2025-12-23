@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Web tugas</title>
+    <link rel="stylesheet" href="stylemain.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet">
+      <link fontawesome="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css"/>
+      <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+      <script type="text/javascript"
+        src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js">
+</script>
+<script type="text/javascript">
+   (function(){
+      emailjs.init({
+        publicKey: "sfCpe8hUaaVuzvC1n",
+      });
+   })();
+</script>
+  </head>
+  <body>
+<section class="header" id="home">
+        <nav id="navbar">
+            <a href="#home"><img src="images/MA.png" alt="Logo"></a>
+            <h1>MA Plus Al Ittihaad</h1>
+            <div class="nav-links" id="navLinks">
+                <i class="fa-solid fa-square-xmark" onclick="hideMenu()"></i>
+                <ul>
+                    <li><a href="#home">BERANDA</a></li>
+                    <li><a href="#about">TENTANG</a></li>
+                    <li><a href="#ex-school">EX SCHOOL</a></li>
+                    <li><a href="#subjects">PEMBELAJARAN</a></li>
+                    <li><a href="#location">LOKASI</a></li>
+                    <li><a href="#team">TEAM</a></li>
+                    <li><a href="#social">SOCIAL</a></li>
+                </ul>
+            </div>
+            <i class="fa-solid fa-bars" onclick="showMenu()"></i>
+        </nav>
+
+        <div class="text-box">
+            <h1>MADRASAH ALIYAH PLUS AL-ITTIHAAD</h1>
+            <p>Pesantren Persis Al-ITTIHAAD adalah salah satu lembaga pendidikan Islam di Indonesia yang diakui<br> memiliki mutu pendidikan yang sangat baik dan fokus pada pembinaan kader ulama, pemimpin, atau pendidik (tarbiyah).</p>
+            <a href="more.about.us.html" class="hero-btn">Kunjungi Profil kami</a>
+        </div>
+    </section>
+
+
+
+    <section class="about" id="about">
+        <h1>Tentang Pesantren Al-Ittihaad</h1>
+        <p>Pesantren Persis Al-Ittihaad adalah lembaga pendidikan Islam yang berfokus pada pendidikan agama dan umum
+        terpadu berdasarkan manhaj Persatuan Islam (Persis). Didirikan dengan tujuan untuk mencetak ulama sekaligus
+        cendekiawan Muslim yang memiliki pemahaman agama yang mendalam (tafaqquh fiddin) serta wawasan ilmu pengetahuan umum, 
+        pesantren ini menawarkan jenjang pendidikan yang komprehensif mulai dari tingkat dasar hingga menengah atas, menekankan pada 
+        pembentukan karakter dan penguasaan ilmu-ilmu keislaman.</p>
+        
+        <div class="row">
+            <div class="about-col">
+                <h2>Visi Kami</h2>
+                <p>Menjadi Lembaga Pendidikan Islam Terkemuka yang melahirkan generasi Muslim kompeten, 
+                berakhlak mulia, dan berwawasan luas yang mampu menjadi pelopor dalam dakwah dan kemajuan umat.</p>
+            </div>
+            <div class="about-col">
+                <h2>Misi Kami</h2>
+                <p>Melaksanakan pendidikan agama yang mendalam (tafaqquh fiddin) melalui studi Al-Qur'an, Sunnah, dan disiplin ilmu keislaman lainnya.
+                    Menyelenggarakan pendidikan umum yang berkualitas untuk membekali santri dengan ilmu pengetahuan dan keterampilan yang relevan dengan perkembangan zaman.
+                    Membentuk karakter santri yang berintegritas, disiplin, dan menjunjung tinggi nilai-nilai ajaran Islam (akhlakul karimah).
+                    Mengembangkan kemampuan santri dalam berdakwah dan berkontribusi aktif dalam memecahkan permasalahan sosial dan keumatan.</p>
+            </div>
+            <div class="about-col">
+                <h2>Nilai-Nilai Kami</h2>
+                <p>Taqwa dan Akhlakul Karimah:<br>Mengutamakan ketakwaan kepada Allah SWT sebagai pondasi utama dan mencerminkan perilaku terpuji (akhlak mulia) dalam kehidupan sehari-hari.
+                Tafaqquh Fiddin (Pendalaman Ilmu Agama):
+                Bersemangat dalam mempelajari dan mengamalkan ilmu-ilmu keislaman berdasarkan Al-Qur'an dan As-Sunnah, serta memiliki kemampuan untuk berijtihad dalam koridor syariat.
+                Integritas dan Amanah:
+                Menjunjung tinggi kejujuran, konsistensi antara perkataan dan perbuatan, serta bertanggung jawab penuh atas setiap tugas yang diemban (amanah).
+                Disiplin dan Kemandirian:
+                Membiasakan diri dengan tata tertib yang ketat (disiplin) dan memiliki kemampuan untuk mengurus diri sendiri serta memecahkan masalah tanpa bergantung secara berlebihan pada orang lain (mandiri).
+                Ukhuwah Islamiyah (Persaudaraan Islam):
+                Membangun semangat persatuan, saling menghormati, dan tolong-menolong di antara sesama santri, guru, dan seluruh elemen pesantren.</p>
+            </div>
+        </div>
+    </section>
+
+        <div class="container">
+        <!-- Kontainer Tujuan -->
+        <div class="card">
+            <div class="card-header">
+                <h2>🎯 Tujuan Web Pembelajaran</h2>
+                <p>Pesantren Al Ittihaad - Bahasa Indonesia</p>
+            </div>
+            <div class="content-section">
+                <div class="point-item">
+                    <div class="point-number">1</div>
+                    <div class="point-text">
+                        <strong>Memudahkan Akses Materi Pembelajaran</strong><br>
+                        Menyediakan platform digital yang memungkinkan santri mengakses materi pembelajaran Bahasa Indonesia kapan saja dan di mana saja dalam lingkungan pesantren.
+                    </div>
+                </div>
+                <div class="point-item">
+                    <div class="point-number">2</div>
+                    <div class="point-text">
+                        <strong>Meningkatkan Kualitas Pembelajaran</strong><br>
+                        Mengintegrasikan teknologi modern dengan metode pembelajaran tradisional pesantren untuk menciptakan pengalaman belajar yang lebih efektif dan menarik.
+                    </div>
+                </div>
+                <div class="point-item">
+                    <div class="point-number">3</div>
+                    <div class="point-text">
+                        <strong>Mendukung Pembelajaran Mandiri</strong><br>
+                        Memberikan kesempatan kepada santri untuk belajar secara mandiri dengan berbagai fitur interaktif, latihan soal, dan evaluasi diri.
+                    </div>
+                </div>
+                <div class="point-item">
+                    <div class="point-number">4</div>
+                    <div class="point-text">
+                        <strong>Memfasilitasi Komunikasi Ustadz-Santri</strong><br>
+                        Menyediakan sarana komunikasi digital yang memudahkan interaksi antara ustadz dan santri dalam proses pembelajaran dan konsultasi.
+                    </div>
+                </div>
+                <div class="point-item">
+                    <div class="point-number">5</div>
+                    <div class="point-text">
+                        <strong>Memanfaatkan Teknologi untuk Dakwah</strong><br>
+                        Menggunakan teknologi sebagai sarana pembelajaran yang tetap berlandaskan nilai-nilai Islam dan mendukung visi misi pesantren.
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Kontainer Tata Tertib -->
+        <div class="card rules-section">
+            <div class="card-header">
+                <h2>📋 Tata Tertib Pesantren</h2>
+                <p>Aturan Perilaku dan Penggunaan Web</p>
+            </div>
+            <div class="content-section">
+                <div class="point-item">
+                    <div class="point-number">1</div>
+                    <div class="point-text">
+                        <strong>Menjaga Adab dan Akhlak Islami</strong><br>
+                        Setiap santri wajib berperilaku sopan, santun, dan menjunjung tinggi akhlakul karimah dalam kehidupan sehari-hari di pesantren maupun saat berinteraksi di platform digital.
+                    </div>
+                </div>
+                <div class="point-item">
+                    <div class="point-number">2</div>
+                    <div class="point-text">
+                        <strong>Menjaga Kebersihan Lingkungan</strong><br>
+                        Santri berkewajiban menjaga kebersihan asrama, masjid, ruang kelas, dan seluruh area pesantren serta membuang sampah pada tempatnya.
+                    </div>
+                </div>
+                <div class="point-item">
+                    <div class="point-number">3</div>
+                    <div class="point-text">
+                        <strong>Penggunaan Web untuk Pembelajaran</strong><br>
+                        Platform web pembelajaran hanya digunakan untuk keperluan akademik dan pembelajaran. Dilarang mengakses konten yang tidak bermanfaat atau bertentangan dengan nilai-nilai Islam.
+                    </div>
+                </div>
+                <div class="point-item">
+                    <div class="point-number">4</div>
+                    <div class="point-text">
+                        <strong>Menghormati Ustadz dan Sesama Santri</strong><br>
+                        Wajib menghormati ustadz, pengasuh pesantren, dan sesama santri baik dalam komunikasi langsung maupun dalam interaksi di platform digital.
+                    </div>
+                </div>
+                <div class="point-item">
+                    <div class="point-number">5</div>
+                    <div class="point-text">
+                        <strong>Keamanan Akun dan Data Pribadi</strong><br>
+                        Setiap santri bertanggung jawab menjaga keamanan akun pribadi, tidak membagikan password kepada orang lain, dan segera melaporkan jika terjadi masalah keamanan.
+                    </div>
+                </div>
+                <div class="point-item">
+                    <div class="point-number">6</div>
+                    <div class="point-text">
+                        <strong>Waktu Penggunaan Teknologi</strong><br>
+                        Penggunaan web pembelajaran disesuaikan dengan jadwal yang telah ditentukan pesantren dan tidak mengganggu waktu ibadah, istirahat, atau kegiatan wajib lainnya.
+                    </div>
+                </div>
+                <div class="point-item">
+                    <div class="point-number">7</div>
+                    <div class="point-text">
+                        <strong>Larangan Plagiarisme</strong><br>
+                        Dilarang keras melakukan plagiarisme atau kecurangan dalam mengerjakan tugas. Setiap karya harus merupakan hasil pemikiran sendiri dengan tetap mencantumkan sumber jika mengutip.
+                    </div>
+                </div>
+                <div class="point-item">
+                    <div class="point-number">8</div>
+                    <div class="point-text">
+                        <strong>Melaporkan Konten Tidak Pantas</strong><br>
+                        Santri wajib melaporkan kepada ustadz jika menemukan konten yang tidak sesuai atau mengalami masalah dalam penggunaan platform pembelajaran.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <section class="ex-school" id="ex-school">
+        <h1>Ekstrakulikuler Sekolah</h1>
+        <p>Kegiatan pengembangan diri di Pesantren Persis Al-Ittihaad dirancang untuk memperkuat karakter santri dan mengasah keterampilan non-akademik yang sejalan dengan nilai-nilai pesantren.</p>
+        
+        <div class="row">
+            <div class="ex-school-col">
+                <img src="images/Screenshot 2025-11-08 233931.png" alt="Klub panahan">
+                <h2>Klub Panahan</h2>
+                <p>Club Panahan Al-Ittihaad melatih santri dalam seni memanah yang merupakan sunnah Rasulullah SAW.
+                         Melalui latihan rutin, santri mengembangkan fokus, konsentrasi, ketepatan, dan kesabaran. 
+                         Kegiatan ini tidak hanya melatih keterampilan fisik, tetapi juga membentuk mental yang kuat dan disiplin tinggi sesuai 
+                         dengan ajaran Islam tentang pentingnya olahraga dan ketangkasan.</p>
+                <a href="ex-school.html" class="view-more-btn">View More</a>
+            </div>
+            <div class="ex-school-col">
+                <img src="images/Screenshot 2025-11-08 233945.png" alt="Club Tahfidz">
+                <h2>Club Tahfidz</h2>
+                <p>Club Tahfidz Al-Ittihaad membimbing santri dalam menghafal dan memahami Al-Qur'an dengan metode yang terstruktur dan menyenangkan. 
+                        Dengan bimbingan ustadz dan ustadzah yang berpengalaman, santri dilatih untuk menghafal dengan tajwid yang benar, muroja'ah rutin, dan 
+                        pemahaman makna ayat. Program ini membentuk generasi penghafal Al-Qur'an yang berakhlak mulia dan menjadikan Al-Qur'an sebagai pedoman hidup.</p>
+                <a href="ex-school.html" class="view-more-btn">View More</a>
+            </div>
+            <div class="ex-school-col">
+                <img src="images/Screenshot 2025-11-08 233958.png" alt="Klub Futsal">
+                <h2>Klub Futsal</h2>
+                <p>Tim Futsal Al-Ittihaad melatih santri dalam olahraga futsal dengan menjunjung tinggi nilai sportivitas dan ukhuwah Islamiyah. 
+                        Melalui latihan teratur dan kompetisi, santri belajar tentang kerja sama tim, strategi permainan, dan kedisiplinan. 
+                        Program ini mengembangkan kebugaran fisik, mental juara, dan semangat kompetitif yang sehat, sambil tetap menjaga adab dan akhlak Islami 
+                        di dalam dan luar lapangan.</p>
+                <a href="ex-school.html" class="view-more-btn">View More</a>
+            </div>
+        </div>
+    </section>
+
+   <section class="subjects" id="subjects">
+        <h1>Pembelajaran</h1>
+        <p>Pesantren kami menyajikan pembelajaran Bahasa Indonesia yang unik, berfokus pada pendalaman teks-teks klasik dan modern.
+            Santri didorong untuk menguasai Bahasa Indonesia yang baik dan benar sebagai alat dakwah dan penelaahan ilmu. Khususnya,
+            kami unggulkan analisis Teks Hikayat, di mana santri tidak hanya mempelajari aspek sastra dan linguistiknya, 
+            tetapi juga menggali nilai-nilai historis dan akhlak yang terkandung di dalamnya. Pembelajaran ini 
+            didukung oleh kurikulum yang selaras dengan nilai-nilai pesantren dan dibimbing oleh Ustadz/Ustadzah
+            yang berpengalaman dalam filologi Islam Nusantara.</p>
+        
+        <div class="subject-card">
+            <div class="subject-content">
+                <div class="subject-text">
+                    <h2><i class="fas fa-book"></i> Bahasa Indonesia</h2>
+                    <p>Mata pelajaran ini fokus pada pengembangan kemampuan berbahasa Indonesia yang baik dan benar, meliputi keterampilan membaca, menulis, berbicara, dan mendengarkan. Siswa akan mempelajari sastra Indonesia, tata bahasa, dan mengasah kemampuan komunikasi efektif dalam berbagai konteks.</p>
+                    <a href="bindo.pembelajaran.html" class="view-more-btn">
+                        Lihat Selengkapnya <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+                <div class="subject-image placeholder">
+                    <i class="fas fa-language"></i>
+                    <span class="subject-badge">Unggulan</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="subject-card">
+            <div class="subject-content">
+                <div class="subject-text">
+                    <h2><i class="fas fa-book"></i>Absensi dan Keterangan Kehadiran</h2>
+                    <p>Absensi harian dan mingguan menjadi bagian penting untuk memantau kedisiplinan serta 
+                        partisipasi aktif santri dan santriwati dalam setiap sesi pembelajaran Bahasa Indonesia.</p>
+                    <a href="absensi.html" class="view-more-btn">
+                        klik untuk absen <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+                <div class="subject-image placeholder">
+                    <i class="fa-solid fa-people-group"></i>
+                </div>
+            </div>
+        </div>
+
+        <div class="subject-card">
+            <div class="subject-content">
+                <div class="subject-text">
+                    <h2><i class="fas fa-book"></i>Guru Bahasa Indonesia</h2>
+                    <p>Ustadzah Bahasa Indonesia akan membimbing kalian untuk menguasai Bahasa Indonesia yang baik dan benar.
+                         Kita akan fokus pada empat keterampilan utama: membaca, menulis, berbicara, dan mendengarkan.
+                          Selain belajar tata bahasa dan sastra, tujuannya adalah agar kalian mampu berkomunikasi
+                           secara efektif dan percaya diri dalam kegiatan belajar maupun dakwah.</p>
+                    <a href="bindo.html" class="view-more-btn">
+                        Lihat Selengkapnya <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+                <div class="subject-image placeholder">
+                    <i class="fa-solid fa-chalkboard-user"></i>
+                </div>
+            </div>
+        </div>
+    
+        <div class="subject-card">
+            <div class="subject-content">
+                <div class="subject-text">
+                    <h2><i class="fas fa-book"></i> Kuis seru tentang bahasa Indonesia</h2>
+                    <p>Yuk, ikuti Kuis Seru Bahasa Indonesia! Di sini, kita akan tantang pemahaman kamu tentang tata bahasa, kosakata, sastra, dan kemampuan komunikasi. Raih skor tertinggi dan buktikan kamu adalah master dalam berbahasa Indonesia yang efektif! Ayo mulai kuisnya!</p>
+                    <a href="kuis.html" class="view-more-btn">
+                        Ikuti kuisnya yuk <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+                <div class="subject-image placeholder">
+                    <i class="fa-solid fa-building-columns"></i>
+                </div>
+            </div>
+        </div>
+
+        <div class="subject-card">
+            <div class="subject-content">
+                <div class="subject-text">
+                    <h2><i class="fas fa-book"></i>Forum Diskusi</h2>
+                    <p>Forum Diskusi berfungsi sebagai ruang interaktif untuk berbagi pertanyaan, 
+                        pandangan, dan wawasan seputar materi Bahasa Indonesia dan kegiatan kepesantrenan.
+                         Santriwan/Santriwati didorong untuk berpartisipasi aktif, sementara Ustadz/Ustadzah dapat memberikan bimbingan,
+                          koreksi, dan klarifikasi.</p>
+                    <a href="forum.diskusi.html" class="view-more-btn">
+                        Ayo berdiskusi bersama <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+                <div class="subject-image placeholder">
+                    <i class="fa-regular fa-comments"></i>
+                </div>
+            </div>
+        </div>
+
+        <div class="subject-card">
+            <div class="subject-content">
+                <div class="subject-text">
+                    <h2><i class="fas fa-book"></i>Evaluasi Kelompok Tiga: Pengembangan Web Pembelajaran</h2>
+                    <p>Bagian ini mencakup evaluasi ringkas terhadap hasil kerja Kelompok Tiga dalam pengembangan web pembelajaran Bahasa Indonesia.</p>
+                    <a href="evaluasi.html" class="view-more-btn">
+                        Berikan komentar anda! <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+                <div class="subject-image placeholder">
+                    <i class="fa-solid fa-group-arrows-rotate"></i>
+                </div>
+            </div>
+        </div>
+
+        <div class="subject-card">
+            <div class="subject-content">
+                <div class="subject-text">
+                    <h2><i class="fas fa-book"></i>Sosial media kami</h2>
+                    <p>Bagian ini mengevaluasi hasil pengelolaan media sosial Pesantren Al Ittihaad dalam mendukung syiar dan komunikasi digital.</p>
+                    <a href="sosial-links.html" class="view-more-btn">
+                        Kunjungi sosial media! <i class="fa-solid fa-globe"></i>
+                    </a>
+                </div>
+                <div class="subject-image placeholder">
+                    <i class="fa-solid fa-globe"></i>
+                </div>
+            </div>
+        </div>
+
+    </section>
+
+    <!-- Modal -->
+    <div id="subjectModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <div id="modalBody"></div>
+        </div>
+    </div>
+
+    <!-- Modal -->
+    <div id="subjectModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <div id="modalBody"></div>
+        </div>
+    </div>
+
+    <section class="location" id="location">
+        
+            <div class="container-map">
+                <h1>Lokasi</h1>
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3956.7209436392163!2d107.82853067482556!3d-7.385136672697418!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e68a7b9cfc93421%3A0x68c60abeabae2e8c!2sPesantren%20Persatuan%20Islam%20104%20Cikajang!5e0!3m2!1sid!2sid!4v1761373635541!5m2!1sid!2sid" 
+                width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>                
+            </div>
+            <div class="container">
+    </section>
+
+    <section class="team" id="team">
+        <div class="container">
+        <h1>Tim Kelompok 3</h1>
+        <div class="team-grid">
+            <div class="team-card">
+                <img src="team images/WhatsApp Image 2025-11-18 at 17.18.56_fd0cd217.jpg" alt="Team Member" class="member-image">
+                <h3 class="member-name">M Rian Hidayat</h3>
+                <p class="member-role">Penyusun PPT</p>
+                <p class="member-role">NIM : 2557201073016</p>
+            </div>
+
+            <div class="team-card">
+                <img src="team images/WhatsApp Image 2025-11-18 at 17.18.56_a1526f26.jpg" alt="Team Member" class="member-image">
+                <h3 class="member-name">Suci Paramita Safitri</h3>
+                <p class="member-role">Editor & Animasi</p>
+                <p class="member-role">NIM : 25572012014</p>
+            </div>
+
+            <div class="team-card">
+                <img src="team images/WhatsApp Image 2025-11-18 at 20.41.47_106b7feb.jpg" alt="Team Member" class="member-image">
+                <h3 class="member-name">Rima Sri Rahayu</h3>
+                <p class="member-role">Javascript DEV (Coding)</p>
+                <p class="member-role">NIM : 2557201073014</p>
+            </div>
+
+            <div class="team-card">
+                <img src="team images/WhatsApp Image 2025-11-18 at 20.55.43_31d283fd.jpg" alt="Team Member" class="member-image">
+                <h3 class="member-name">Muhamad Fadil</h3>
+                <p class="member-role">Pengisi suara (Dubbing)</p>
+                <p class="member-role">NIM : 25572013015</p>
+            </div>
+
+            <div class="team-card">
+                <img src="team images/WhatsApp Image 2025-11-18 at 20.56.56_631d5879.jpg" alt="Team Member" class="member-image">
+                <h3 class="member-name">Rahmat Ramdani</h3>
+                <p class="member-role">Data & Dokumentasi</p>
+                <p class="member-role">NIM : 2507457201001</p>
+            </div>
+
+            <div class="team-card">
+                <img src="team images/WhatsApp Image 2025-11-19 at 06.15.33_cb67efce.jpg" alt="Team Member" class="member-image">
+                <h3 class="member-name">Rifki Dwi Wahyudi</h3>
+                <p class="member-role">Pengisi suara (Dubbing)</p>
+                <p class="member-role">NIM : 2557201073011</p>
+            </div>
+
+            <div class="team-card">
+                <img src="team images/WhatsApp Image 2025-11-19 at 16.32.34_fcd56c5d.jpg" alt="Team Member" class="member-image">
+                <h3 class="member-name">Angga Fauzi Permana</h3>
+                <p class="member-role">Pengisi suara (Dubbing)</p>
+                <p class="member-role">NIM : 2557201073034</p>
+            </div>
+
+            <div class="team-card">
+                <img src="team images/WhatsApp Image 2025-11-19 at 16.38.26_981908b7.jpg" alt="Team Member" class="member-image">
+                <h3 class="member-name">Muhamad Adnan (Atmin)</h3>
+                <p class="member-role">HTML & CSS Dev (Coding)</p>
+                <p class="member-role">NIM : 25572013006</p>
+            </div>
+        </div>
+    </div>
+
+    </section>
+
+    <footer id="social">
+        <h4>Social Link</h4>
+        <p>Pesantren Persis Al Ittihaad adalah lembaga pendidikan Islam yang berfokus pada pembinaan dan pengembangan santri dengan menggabungkan ilmu agama (Tafaqquh Fiddin) dan pengetahuan umum.
+            Fokus utama Pesantren Persis Al Ittihaad adalah melahirkan lulusan yang tidak hanya menguasai ajaran Islam secara mendalam (sesuai manhaj Persis), tetapi juga memiliki daya saing serta dedikasi untuk berkontribusi positif bagi umat dan bangsa.
+        </p>
+        <div class="icons">
+            <a href=""><i class="fa-brands fa-facebook-f"></i></a>
+            <a href=""><i class="fa-brands fa-twitter"></i></a>
+            <a href="https://www.instagram.com/ma_plus_alittihaad?utm_source=ig_web_button_share_sheet&igsh=MWZpcnA3YzVkOXVtcQ=="><i class="fa-brands fa-instagram"></i></a>
+            <a href="https://www.youtube.com/@maplus-alittihaad"><i class="fa-brands fa-youtube"></i></a>
+        </div>
+        <p>Made with <i class="fa-solid fa-heart"></i> by Team 3</p>
+    </footer>
+
+    <script src="main.js">
+    </script>
+  </body>
+</html>

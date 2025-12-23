@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Attendance</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #445849 0%, #043b16 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: rgb(204, 219, 201);
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            padding: 30px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 30px;
+            font-size: 2em;
+        }
+
+        .class-selector {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .class-btn {
+            background: #43997eee;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            margin: 0 10px;
+            border-radius: 25px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .class-btn:hover {
+            background: #026350;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(0,0,0,0.2);
+        }
+
+        .class-btn.active {
+            background: #01483c;
+            transform: scale(1.05);
+        }
+
+        .selected-class {
+            font-size: 1.3em;
+            color: #054c4c;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+
+        .attendance-container {
+            display: flex;
+            gap: 30px;
+            margin-top: 20px;
+        }
+
+        .statistics {
+            flex: 0 0 300px;
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .stat-item {
+            background: white;
+            padding: 15px;
+            margin-bottom: 15px;
+            border-radius: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+
+        .stat-label {
+            font-weight: 600;
+            color: #555;
+        }
+
+        .stat-value {
+            font-size: 1.5em;
+            font-weight: bold;
+            color: #077632;
+        }
+
+        .stat-item.total {
+            background: linear-gradient(135deg, #7dd5c1 0%, #0c5419 100%);
+            color: white;
+        }
+
+        .stat-item.total .stat-label,
+        .stat-item.total .stat-value {
+            color: white;
+        }
+
+        .student-list {
+            flex: 1;
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .student-row {
+            background: white;
+            padding: 15px;
+            margin-bottom: 10px;
+            border-radius: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            transition: transform 0.2s;
+        }
+
+        .student-row:hover {
+            transform: translateX(5px);
+        }
+
+        .student-name {
+            font-weight: 600;
+            color: #333;
+            flex: 1;
+        }
+
+        .status-selector {
+            display: flex;
+            gap: 10px;
+        }
+
+        .status-btn {
+            padding: 8px 15px;
+            border: 2px solid #ddd;
+            background: white;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: all 0.3s;
+        }
+
+        .status-btn:hover {
+            border-color: #17433c;
+        }
+
+        .status-btn.active {
+            color: white;
+            border-color: transparent;
+        }
+
+        .status-btn.present.active {
+            background: #28a745;
+        }
+
+        .status-btn.sick.active {
+            background: #ffc107;
+        }
+
+        .status-btn.permission.active {
+            background: #17a2b8;
+        }
+
+        .status-btn.absent.active {
+            background: #dc3545;
+        }
+
+        @media (max-width: 768px) {
+            .attendance-container {
+                flex-direction: column;
+            }
+
+            .statistics {
+                flex: 1;
+            }
+
+            .class-btn {
+                margin: 5px;
+                padding: 10px 20px;
+            }
+
+            .status-selector {
+                flex-wrap: wrap;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📋 MA Plus Al Ittihaad Student Attendance System</h1>
+        
+        <div class="class-selector">
+            <button class="class-btn" onclick="selectClass('X')">Class X</button>
+            <button class="class-btn" onclick="selectClass('XI')">Class XI</button>
+            <button class="class-btn" onclick="selectClass('XII')">Class XII</button>
+        </div>
+
+        <div class="selected-class" id="selectedClass">Please select a class</div>
+
+        <div class="attendance-container" id="attendanceContainer" style="display: none;">
+            <div class="statistics">
+                <h3 style="margin-bottom: 20px; color: #333;">Statistics</h3>
+                <div class="stat-item">
+                    <span class="stat-label">Total Students:</span>
+                    <span class="stat-value" id="totalStudents">0</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Present:</span>
+                    <span class="stat-value" id="presentCount">0</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Sick:</span>
+                    <span class="stat-value" id="sickCount">0</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">With Permission:</span>
+                    <span class="stat-value" id="permissionCount">0</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">No Explanation:</span>
+                    <span class="stat-value" id="absentCount">0</span>
+                </div>
+                <div class="stat-item total">
+                    <span class="stat-label">Total Present Today:</span>
+                    <span class="stat-value" id="totalPresent">0</span>
+                </div>
+            </div>
+
+            <div class="student-list">
+                <h3 style="margin-bottom: 20px; color: #333;">Student List</h3>
+                <div id="studentList"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const classData = {
+            'X': [
+                'Angga Yunanda', 'Raffi Ahmad', 'Muhammad Fadil Jaidi', 'Pasha Ungu', 'Iqbaal Ramadhan', 'Rima Melati Adams', 'Tia Monika',
+                'Gus Miftah', 'Ari Irham', 'Raka Akmal', 'Firhan MCI', 'Joko Widodo'
+            ],
+            'XI': [
+                'Karina Putri', 'Robi Darwis', 'Yuli Rahmawati', 'Gofar Hilman', 'Salwa Azis', 'Shella Selli', 
+                'Rifky Alhabsyi', 'Zinidin Zidan', 'Panji Saputra', 'Albany Ray', 'Utami Dewi', 'Mayor Teddy',
+            ],
+            'XII': [
+                'Daniel Adnan', 'Suci Winata', 'Rian Ekky Pradipta', 'Sandrinna Michelle', 'Rahmat Hidayat', 
+                'Ibrahim Risyad', 'Fadlan Muhammad', 'Rafi Sudirman', 'Ferrel Fadhil', 'Eko Prabowo' 
+            ]
+        };
+
+        let currentClass = '';
+        let attendance = {};
+
+        function selectClass(className) {
+            currentClass = className;
+            attendance = {};
+            
+            document.querySelectorAll('.class-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+            
+            document.getElementById('selectedClass').textContent = `Selected Class: ${className}`;
+            document.getElementById('attendanceContainer').style.display = 'flex';
+            
+            classData[className].forEach(student => {
+                attendance[student] = null;
+            });
+            
+            renderStudentList();
+            updateStatistics();
+        }
+
+        function renderStudentList() {
+            const listContainer = document.getElementById('studentList');
+            listContainer.innerHTML = '';
+            
+            classData[currentClass].forEach((student, index) => {
+                const row = document.createElement('div');
+                row.className = 'student-row';
+                
+                row.innerHTML = `
+                    <span class="student-name">${index + 1}. ${student}</span>
+                    <div class="status-selector">
+                        <button class="status-btn present ${attendance[student] === 'present' ? 'active' : ''}" 
+                                onclick="setAttendance('${student}', 'present')">✓ Present</button>
+                        <button class="status-btn sick ${attendance[student] === 'sick' ? 'active' : ''}" 
+                                onclick="setAttendance('${student}', 'sick')">🤒 Sick</button>
+                        <button class="status-btn permission ${attendance[student] === 'permission' ? 'active' : ''}" 
+                                onclick="setAttendance('${student}', 'permission')">📝 Permission</button>
+                        <button class="status-btn absent ${attendance[student] === 'absent' ? 'active' : ''}" 
+                                onclick="setAttendance('${student}', 'absent')">✗ Absent</button>
+                    </div>
+                `;
+                
+                listContainer.appendChild(row);
+            });
+        }
+
+        function setAttendance(student, status) {
+            if (attendance[student] === status) {
+                attendance[student] = null;
+            } else {
+                attendance[student] = status;
+            }
+            renderStudentList();
+            updateStatistics();
+        }
+
+        function updateStatistics() {
+            const total = classData[currentClass].length;
+            let present = 0;
+            let sick = 0;
+            let permission = 0;
+            let absent = 0;
+            
+            Object.values(attendance).forEach(status => {
+                if (status === 'present') present++;
+                else if (status === 'sick') sick++;
+                else if (status === 'permission') permission++;
+                else if (status === 'absent') absent++;
+            });
+            
+            const totalPresentToday = present + sick + permission;
+            
+            document.getElementById('totalStudents').textContent = total;
+            document.getElementById('presentCount').textContent = present;
+            document.getElementById('sickCount').textContent = sick;
+            document.getElementById('permissionCount').textContent = permission;
+            document.getElementById('absentCount').textContent = absent;
+            document.getElementById('totalPresent').textContent = totalPresentToday;
+        }
+    </script>
+</body>
+</html>

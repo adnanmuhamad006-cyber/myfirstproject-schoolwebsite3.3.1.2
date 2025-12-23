@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistem Presensi Siswa</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            padding: 40px;
+            width: 100%;
+            max-width: 500px;
+        }
+
+        .page {
+            display: none;
+        }
+
+        .page.active {
+            display: block;
+            animation: fadeIn 0.5s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        h1 {
+            color: #667eea;
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 28px;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        input[type="text"] {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+
+        input[type="text"]:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .button-group {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .status-btn {
+            padding: 15px;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            color: white;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .status-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .status-btn:active {
+            transform: translateY(0);
+        }
+
+        .btn-hadir {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .btn-sakit {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        }
+
+        .btn-izin {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+        }
+
+        .btn-alpha {
+            background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+        }
+
+        .confirmation {
+            text-align: center;
+        }
+
+        .confirm-card {
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 15px;
+            margin: 20px 0;
+        }
+
+        .confirm-item {
+            margin: 15px 0;
+            text-align: left;
+        }
+
+        .confirm-label {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 5px;
+        }
+
+        .confirm-value {
+            font-size: 18px;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 10px 20px;
+            border-radius: 20px;
+            font-size: 16px;
+            font-weight: 600;
+            color: white;
+            margin-top: 10px;
+        }
+
+        .back-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .back-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .error {
+            color: #f5576c;
+            font-size: 14px;
+            margin-top: 5px;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Input Page -->
+        <div id="inputPage" class="page active">
+            <h1>📚 Presensi Siswa</h1>
+            <form id="attendanceForm">
+                <div class="form-group">
+                    <label for="nama">Nama Siswa</label>
+                    <input type="text" id="nama" placeholder="Masukkan nama lengkap" required>
+                    <span class="error" id="namaError">Nama harus diisi</span>
+                </div>
+                <div class="form-group">
+                    <label for="kelas">Kelas</label>
+                    <input type="text" id="kelas" placeholder="Contoh: XII IPA 1" required>
+                    <span class="error" id="kelasError">Kelas harus diisi</span>
+                </div>
+                <div class="button-group">
+                    <button type="button" class="status-btn btn-hadir" onclick="submitAttendance('Hadir')">
+                        ✓ Hadir
+                    </button>
+                    <button type="button" class="status-btn btn-sakit" onclick="submitAttendance('Sakit')">
+                        🏥 Sakit
+                    </button>
+                    <button type="button" class="status-btn btn-izin" onclick="submitAttendance('Izin')">
+                        📝 Izin
+                    </button>
+                    <button type="button" class="status-btn btn-alpha" onclick="submitAttendance('Alpha')">
+                        ✗ Alpha
+                    </button>
+                </div>
+            </form>
+        </div>
+
+        <!-- Confirmation Page -->
+        <div id="confirmPage" class="page">
+            <h1>✅ Konfirmasi Presensi</h1>
+            <div class="confirmation">
+                <div class="confirm-card">
+                    <div class="confirm-item">
+                        <div class="confirm-label">Nama Siswa</div>
+                        <div class="confirm-value" id="confirmNama"></div>
+                    </div>
+                    <div class="confirm-item">
+                        <div class="confirm-label">Kelas</div>
+                        <div class="confirm-value" id="confirmKelas"></div>
+                    </div>
+                    <div class="confirm-item">
+                        <div class="confirm-label">Status Kehadiran</div>
+                        <span class="status-badge" id="confirmStatus"></span>
+                    </div>
+                </div>
+                <button class="back-btn" onclick="resetForm()">← Kembali ke Presensi</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function submitAttendance(status) {
+            const nama = document.getElementById('nama').value.trim();
+            const kelas = document.getElementById('kelas').value.trim();
+            
+            // Validation
+            let isValid = true;
+            
+            if (!nama) {
+                document.getElementById('namaError').style.display = 'block';
+                isValid = false;
+            } else {
+                document.getElementById('namaError').style.display = 'none';
+            }
+            
+            if (!kelas) {
+                document.getElementById('kelasError').style.display = 'block';
+                isValid = false;
+            } else {
+                document.getElementById('kelasError').style.display = 'none';
+            }
+            
+            if (!isValid) return;
+            
+            // Show confirmation page
+            document.getElementById('confirmNama').textContent = nama;
+            document.getElementById('confirmKelas').textContent = kelas;
+            
+            const statusBadge = document.getElementById('confirmStatus');
+            statusBadge.textContent = status;
+            
+            // Set badge color based on status
+            const colors = {
+                'Hadir': 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
+                'Sakit': 'linear-gradient(135deg, #f093fb 0%, #f5576c 100%)',
+                'Izin': 'linear-gradient(135deg, #4facfe 0%, #00f2fe 100%)',
+                'Alpha': 'linear-gradient(135deg, #43e97b 0%, #38f9d7 100%)'
+            };
+            statusBadge.style.background = colors[status];
+            
+            // Switch pages
+            document.getElementById('inputPage').classList.remove('active');
+            document.getElementById('confirmPage').classList.add('active');
+        }
+        
+        function resetForm() {
+            document.getElementById('nama').value = '';
+            document.getElementById('kelas').value = '';
+            document.getElementById('namaError').style.display = 'none';
+            document.getElementById('kelasError').style.display = 'none';
+            
+            // Switch pages
+            document.getElementById('confirmPage').classList.remove('active');
+            document.getElementById('inputPage').classList.add('active');
+        }
+    </script>
+</body>
+</html>

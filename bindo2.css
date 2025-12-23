@@ -1,0 +1,427 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #fdfdffff 0%, #1f983fff 100%);
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    background: white;
+    border-radius: 20px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    overflow: hidden;
+}
+
+header {
+    background: linear-gradient(135deg, #0f9b0f 0%, #2ecc71 50%, #27ae60 100%);
+    color: white;
+    text-align: center;
+    padding: 60px 20px;
+}
+
+header h1 {
+    font-size: 3rem;
+    font-weight: 700;
+    margin-bottom: 15px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+header p {
+    font-size: 1.2rem;
+    font-weight: 300;
+    opacity: 0.95;
+}
+
+/* Teacher Section */
+.teacher-section {
+    display: flex;
+    gap: 40px;
+    padding: 60px 40px;
+    background: #f8f9fa;
+    align-items: center;
+}
+
+.teacher-left {
+    flex: 0 0 300px;
+}
+
+.teacher-image {
+    width: 300px;
+    height: 300px;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    border: 5px solid white;
+}
+
+.teacher-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.teacher-right {
+    flex: 1;
+}
+
+.teacher-right h1 {
+    font-size: 2rem;
+    color: #25b23fff;
+    margin-bottom: 25px;
+    font-weight: 700;
+}
+
+.teacher-biodata {
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+    margin-bottom: 25px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+.biodata-item {
+    display: flex;
+    padding: 12px 0;
+    border-bottom: 1px solid #e9ecef;
+}
+
+.biodata-item:last-child {
+    border-bottom: none;
+}
+
+.biodata-item .label {
+    flex: 0 0 180px;
+    font-weight: 600;
+    color: #495057;
+}
+
+.biodata-item .value {
+    flex: 1;
+    color: #212529;
+}
+
+.teacher-description {
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+    line-height: 1.8;
+    color: #495057;
+    text-align: justify;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+/* Learning Grid */
+.learning-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    padding: 60px 40px;
+}
+
+.learning-box {
+    background: white;
+    padding: 35px;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    text-align: center;
+}
+
+.learning-box:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+}
+
+.learning-box i {
+    font-size: 3.5rem;
+    color: #25b23fff;
+    margin-bottom: 20px;
+    display: block;
+}
+
+.learning-box h3 {
+    font-size: 1.5rem;
+    color: #212529;
+    margin-bottom: 15px;
+    font-weight: 600;
+}
+
+.learning-box p {
+    color: #6c757d;
+    line-height: 1.7;
+    font-size: 0.95rem;
+}
+
+/* Statistics Section */
+.stats-section {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 30px;
+    padding: 50px 40px;
+    background: linear-gradient(135deg, #0f9b0f 0%, #2ecc71 50%, #27ae60 100%);
+    color: white;
+}
+
+.stat-box {
+    text-align: center;
+    padding: 30px 20px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 15px;
+    backdrop-filter: blur(10px);
+    transition: transform 0.3s ease, background 0.3s ease;
+    cursor: pointer;
+}
+
+.stat-box:hover {
+    transform: translateY(-5px);
+    background: rgba(255, 255, 255, 0.2);
+}
+
+.stat-box i {
+    font-size: 3rem;
+    margin-bottom: 15px;
+    opacity: 0.9;
+}
+
+.stat-number {
+    font-size: 3rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+.stat-label {
+    font-size: 1rem;
+    opacity: 0.9;
+    font-weight: 300;
+}
+
+/* Modal Styles */
+.modal {
+    display: flex;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0);
+    justify-content: center;
+    align-items: center;
+    transition: background 0.3s ease;
+}
+
+.modal.show {
+    background: rgba(0, 0, 0, 0.7);
+}
+
+.modal-content {
+    background: white;
+    padding: 40px;
+    border-radius: 20px;
+    max-width: 600px;
+    width: 90%;
+    position: relative;
+    transform: scale(0.7);
+    opacity: 0;
+    transition: transform 0.3s ease, opacity 0.3s ease;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+}
+
+.modal.show .modal-content {
+    transform: scale(1);
+    opacity: 1;
+}
+
+.modal-close {
+    position: absolute;
+    right: 20px;
+    top: 20px;
+    font-size: 2rem;
+    color: #6c757d;
+    cursor: pointer;
+    transition: color 0.3s ease;
+}
+
+.modal-close:hover {
+    color: #25b23fff;
+}
+
+.modal-content h2 {
+    color: #25b23fff;
+    font-size: 2rem;
+    margin-bottom: 20px;
+}
+
+.modal-body p {
+    color: #495057;
+    line-height: 1.8;
+    margin-bottom: 30px;
+}
+
+.modal-info {
+    background: #f8f9fa;
+    padding: 25px;
+    border-radius: 15px;
+    margin-bottom: 25px;
+}
+
+.info-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 15px;
+}
+
+.info-item:last-child {
+    margin-bottom: 0;
+}
+
+.info-item i {
+    color: #25b23fff;
+    font-size: 1.5rem;
+    width: 30px;
+}
+
+.info-item span {
+    color: #495057;
+    font-size: 1rem;
+}
+
+.modal-btn {
+    width: 100%;
+    padding: 15px;
+    background: linear-gradient(135deg, #0f9b0f 0%, #2ecc71 50%, #27ae60 100%);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.modal-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
+}
+
+/* Scroll to Top Button */
+.scroll-top-btn {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    width: 50px;
+    height: 50px;
+    background: linear-gradient(135deg, #0f9b0f 0%, #2ecc71 50%, #27ae60 100%);
+    color: white;
+    border: none;
+    border-radius: 50%;
+    font-size: 1.5rem;
+    cursor: pointer;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s ease, transform 0.3s ease;
+    z-index: 999;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+}
+
+.scroll-top-btn.show {
+    opacity: 1;
+    visibility: visible;
+}
+
+.scroll-top-btn:hover {
+    transform: translateY(-5px);
+}
+
+/* Floating Particles */
+.particle {
+    position: fixed;
+    width: 10px;
+    height: 10px;
+    background: rgba(102, 234, 135, 0.6);
+    border-radius: 50%;
+    pointer-events: none;
+    animation: float-up 5s linear;
+    z-index: 1;
+}
+
+@keyframes float-up {
+    0% {
+        bottom: -10px;
+        transform: translateX(0) rotate(0deg);
+    }
+    100% {
+        bottom: 100%;
+        transform: translateX(100px) rotate(360deg);
+    }
+}
+
+/* Learning Box Cursor */
+.learning-box {
+    cursor: pointer;
+}
+
+.learning-box:active {
+    transform: translateY(-8px) scale(0.98);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    header h1 {
+        font-size: 2rem;
+    }
+
+    header p {
+        font-size: 1rem;
+    }
+
+    .teacher-section {
+        flex-direction: column;
+        padding: 40px 20px;
+    }
+
+    .teacher-left {
+        flex: none;
+        width: 100%;
+        display: flex;
+        justify-content: center;
+    }
+
+    .teacher-image {
+        width: 250px;
+        height: 250px;
+    }
+
+    .teacher-right h1 {
+        font-size: 1.5rem;
+        text-align: center;
+    }
+
+    .biodata-item {
+        flex-direction: column;
+        gap: 5px;
+    }
+
+    .biodata-item .label {
+        flex: none;
+    }
+
+    .learning-grid {
+        grid-template-columns: 1fr;
+        padding: 40px 20px;
+        gap: 20px;
+    }
+
+    .learning-box {
+        padding: 25px;
+    }
+}

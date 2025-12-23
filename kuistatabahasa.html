@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>kuis untuk tata bahasa</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="tatabahasa.css"/>
+    <style>
+     * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .quiz-container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            max-width: 800px;
+            width: 100%;
+            padding: 40px;
+            animation: slideIn 0.5s ease-out;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .quiz-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .quiz-header h1 {
+            color: #667eea;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .quiz-header .icon {
+            font-size: 60px;
+            color: #764ba2;
+            margin-bottom: 20px;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 10px;
+            background: #e0e0e0;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-bottom: 30px;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+
+        .question-counter {
+            text-align: center;
+            font-size: 1.2em;
+            color: #666;
+            margin-bottom: 20px;
+        }
+
+        .question-card {
+            background: #f8f9fa;
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 30px;
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: scale(0.95);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .question-card h2 {
+            color: #333;
+            font-size: 1.5em;
+            margin-bottom: 25px;
+            line-height: 1.6;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .option {
+            background: white;
+            border: 3px solid #e0e0e0;
+            border-radius: 12px;
+            padding: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            font-size: 1.1em;
+        }
+
+        .option:hover {
+            border-color: #667eea;
+            transform: translateX(10px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.2);
+        }
+
+        .option .option-letter {
+            width: 40px;
+            height: 40px;
+            background: #667eea;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+
+        .option.correct {
+            border-color: #2ecc71;
+            background: #d5f4e6;
+            animation: correctPulse 0.6s ease;
+        }
+
+        .option.correct .option-letter {
+            background: #2ecc71;
+        }
+
+        .option.incorrect {
+            border-color: #e74c3c;
+            background: #fadbd8;
+            animation: incorrectShake 0.6s ease;
+        }
+
+        .option.incorrect .option-letter {
+            background: #e74c3c;
+        }
+
+        .option.disabled {
+            cursor: not-allowed;
+            opacity: 0.6;
+        }
+
+        @keyframes correctPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        @keyframes incorrectShake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-10px); }
+            75% { transform: translateX(10px); }
+        }
+
+        .feedback {
+            margin-top: 20px;
+            padding: 20px;
+            border-radius: 12px;
+            font-size: 1.1em;
+            animation: slideDown 0.5s ease;
+            display: none;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .feedback.show {
+            display: block;
+        }
+
+        .feedback.correct {
+            background: #d5f4e6;
+            color: #27ae60;
+            border-left: 5px solid #2ecc71;
+        }
+
+        .feedback.incorrect {
+            background: #fadbd8;
+            color: #c0392b;
+            border-left: 5px solid #e74c3c;
+        }
+
+        .feedback i {
+            margin-right: 10px;
+            font-size: 1.3em;
+        }
+
+        .next-button {
+            display: none;
+            width: 100%;
+            padding: 18px;
+            background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 1.2em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 20px;
+        }
+
+        .next-button.show {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .next-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
+        }
+
+        .result-card {
+            display: none;
+            text-align: center;
+            animation: zoomIn 0.6s ease;
+        }
+
+        @keyframes zoomIn {
+            from {
+                opacity: 0;
+                transform: scale(0.8);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .result-card.show {
+            display: block;
+        }
+
+        .result-icon {
+            font-size: 100px;
+            margin-bottom: 20px;
+        }
+
+        .result-card h2 {
+            color: #333;
+            font-size: 2.5em;
+            margin-bottom: 20px;
+        }
+
+        .score-display {
+            font-size: 3em;
+            font-weight: bold;
+            color: #667eea;
+            margin-bottom: 20px;
+        }
+
+        .score-text {
+            font-size: 1.3em;
+            color: #666;
+            margin-bottom: 30px;
+        }
+
+        .retry-button {
+            padding: 18px 50px;
+            background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 1.2em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .retry-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
+        }
+
+        .intro-card {
+            text-align: center;
+            animation: fadeIn 0.8s ease-out;
+        }
+
+        .intro-card.hidden {
+            display: none;
+        }
+
+        .intro-card .intro-icon {
+            font-size: 100px;
+            color: #667eea;
+            margin-bottom: 30px;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .intro-card h2 {
+            color: #333;
+            font-size: 2.2em;
+            margin-bottom: 20px;
+        }
+
+        .intro-card p {
+            color: #666;
+            font-size: 1.2em;
+            line-height: 1.8;
+            margin-bottom: 30px;
+        }
+
+        .quiz-info {
+            background: #f8f9fa;
+            border-radius: 15px;
+            padding: 25px;
+            margin: 30px 0;
+            text-align: left;
+        }
+
+        .quiz-info h3 {
+            color: #667eea;
+            margin-bottom: 15px;
+            font-size: 1.3em;
+        }
+
+        .quiz-info ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .quiz-info li {
+            padding: 10px 0;
+            color: #555;
+            font-size: 1.05em;
+        }
+
+        .quiz-info li i {
+            color: #764ba2;
+            margin-right: 10px;
+            width: 20px;
+        }
+
+        .start-button {
+            padding: 18px 60px;
+            background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 1.3em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3);
+        }
+
+        .start-button:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(102, 126, 234, 0.4);
+        }
+
+        .start-button:active {
+            transform: translateY(-2px);
+        }
+
+        .quiz-content {
+            display: none;
+        }
+
+        .quiz-content.show {
+            display: block;
+        }
+
+        @media (max-width: 768px) {
+            .intro-card h2 {
+                font-size: 1.6em;
+            }
+
+            .intro-card p {
+                font-size: 1em;
+            }
+
+            .start-button {
+                padding: 15px 40px;
+                font-size: 1.1em;
+            }
+
+            .quiz-container {
+                padding: 25px;
+            }
+
+            .quiz-header h1 {
+                font-size: 1.8em;
+            }
+
+            .question-card h2 {
+                font-size: 1.2em;
+            }
+
+            .option {
+                padding: 15px;
+                font-size: 1em;
+            }
+        }
+</style>
+</head>
+<body>
+    
+    <div class="quiz-container">
+        <!-- Intro Card -->
+        <div class="intro-card" id="introCard">
+            <div class="intro-icon">
+                <i class="fas fa-clipboard-question"></i>
+            </div>
+            <h2>Sudah Siap untuk Mengikuti Kuis Tata Bahasa?</h2>
+            <p>Uji pemahaman Anda tentang tata bahasa Indonesia. Mari kita lihat seberapa baik Anda menguasai materi ini!</p>
+            
+            <div class="quiz-info">
+                <h3><i class="fas fa-info-circle"></i> Informasi Kuis</h3>
+                <ul>
+                    <li><i class="fas fa-question-circle"></i> Jumlah Soal: 5 pertanyaan</li>
+                    <li><i class="fas fa-clock"></i> Tidak ada batas waktu</li>
+                    <li><i class="fas fa-check-circle"></i> Pilih jawaban yang paling tepat</li>
+                    <li><i class="fas fa-star"></i> Dapatkan umpan balik langsung</li>
+                </ul>
+            </div>
+            
+            <button class="start-button" onclick="startQuiz()">
+                <i class="fas fa-play"></i> Mulai Kuis
+            </button>
+        </div>
+
+        <!-- Quiz Content -->
+        <div class="quiz-content" id="quizContent">
+            <div class="quiz-header">
+                <i class="fas fa-book-open icon"></i>
+                <h1>Kuis Tata Bahasa Indonesia</h1>
+            </div>
+
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+
+            <div class="question-counter" id="questionCounter">Pertanyaan 1 dari 5</div>
+
+            <div class="question-card" id="questionCard">
+                <h2 id="questionText"></h2>
+                <div class="options" id="optionsContainer"></div>
+                <div class="feedback" id="feedback"></div>
+                <button class="next-button" id="nextButton">Lanjut</button>
+            </div>
+
+            <div class="result-card" id="resultCard">
+                <div class="result-icon" id="resultIcon"></div>
+                <h2>Kuis Selesai!</h2>
+                <div class="score-display" id="scoreDisplay"></div>
+                <p class="score-text" id="scoreText"></p>
+                <button class="retry-button" onclick="location.reload()">
+                    <i class="fas fa-redo"></i> Coba Lagi
+                </button>
+            </div>
+        </div>
+    </div>
+<script>
+function startQuiz() {
+            document.getElementById('introCard').classList.add('hidden');
+            document.getElementById('quizContent').classList.add('show');
+            loadQuestion();
+        }
+        const quizData = [
+            {
+                question: "Apa yang dimaksud dengan subjek dalam kalimat?",
+                options: [
+                    "Pelaku atau yang melakukan tindakan",
+                    "Kata yang menjelaskan keadaan",
+                    "Objek yang dikenai tindakan",
+                    "Keterangan tempat atau waktu"
+                ],
+                correct: 0
+            },
+            {
+                question: "Manakah contoh kalimat aktif transitif yang benar?",
+                options: [
+                    "Budi tertidur di sofa",
+                    "Ani membaca buku di perpustakaan",
+                    "Mereka berlari di lapangan",
+                    "Ayah sedang bekerja"
+                ],
+                correct: 1
+            },
+            {
+                question: "Imbuhan 'ber-' pada kata 'berjalan' termasuk jenis imbuhan...",
+                options: [
+                    "Sufiks",
+                    "Infiks",
+                    "Prefiks",
+                    "Konfiks"
+                ],
+                correct: 2
+            },
+            {
+                question: "Kalimat majemuk setara adalah kalimat yang...",
+                options: [
+                    "Memiliki anak kalimat dan induk kalimat",
+                    "Terdiri dari dua klausa yang setara kedudukannya",
+                    "Hanya memiliki satu subjek dan predikat",
+                    "Menggunakan kata penghubung subordinatif"
+                ],
+                correct: 1
+            },
+            {
+                question: "Kata 'menulis' termasuk dalam jenis kata...",
+                options: [
+                    "Kata benda",
+                    "Kata sifat",
+                    "Kata kerja",
+                    "Kata keterangan"
+                ],
+                correct: 2
+            },
+            {
+                question: "Manakah kata baku yang benar?",
+                options: [
+                    "Aktifitas",
+                    "Aktivitas",
+                    "Aktipitas",
+                    "Aktifitas"
+                ],
+                correct: 1
+            },
+            {
+                question: "Fungsi predikat dalam kalimat adalah...",
+                options: [
+                    "Menjelaskan subjek",
+                    "Melengkapi keterangan",
+                    "Menjadi objek kalimat",
+                    "Menunjukkan pelaku"
+                ],
+                correct: 0
+            },
+            {
+                question: "Kata 'di' yang dipisah berfungsi sebagai...",
+                options: [
+                    "Awalan",
+                    "Kata depan",
+                    "Akhiran",
+                    "Kata sambung"
+                ],
+                correct: 1
+            },
+            {
+                question: "Manakah contoh kalimat pasif yang benar?",
+                options: [
+                    "Saya membeli buku baru",
+                    "Mereka sedang belajar",
+                    "Buku itu dibaca oleh adik",
+                    "Ibu memasak di dapur"
+                ],
+                correct: 2
+            },
+            {
+                question: "Kata penghubung 'tetapi' dalam kalimat majemuk berfungsi untuk menyatakan...",
+                options: [
+                    "Sebab-akibat",
+                    "Pertentangan",
+                    "Pilihan",
+                    "Tujuan"
+                ],
+                correct: 1
+            }
+        ];
+
+        let currentQuestion = 0;
+        let score = 0;
+        let answered = false;
+
+        const questionCounter = document.getElementById('questionCounter');
+        const questionText = document.getElementById('questionText');
+        const optionsContainer = document.getElementById('optionsContainer');
+        const feedback = document.getElementById('feedback');
+        const nextButton = document.getElementById('nextButton');
+        const progressFill = document.getElementById('progressFill');
+        const questionCard = document.getElementById('questionCard');
+        const resultCard = document.getElementById('resultCard');
+
+        function loadQuestion() {
+            answered = false;
+            const data = quizData[currentQuestion];
+            
+            questionCounter.textContent = `Pertanyaan ${currentQuestion + 1} dari ${quizData.length}`;
+            questionText.textContent = data.question;
+            
+            progressFill.style.width = `${((currentQuestion + 1) / quizData.length) * 100}%`;
+            
+            optionsContainer.innerHTML = '';
+            feedback.classList.remove('show', 'correct', 'incorrect');
+            nextButton.classList.remove('show');
+            
+            const letters = ['A', 'B', 'C', 'D'];
+            data.options.forEach((option, index) => {
+                const optionDiv = document.createElement('div');
+                optionDiv.className = 'option';
+                optionDiv.innerHTML = `
+                    <div class="option-letter">${letters[index]}</div>
+                    <span>${option}</span>
+                `;
+                optionDiv.onclick = () => selectOption(index);
+                optionsContainer.appendChild(optionDiv);
+            });
+        }
+
+        function selectOption(selectedIndex) {
+            if (answered) return;
+            
+            answered = true;
+            const data = quizData[currentQuestion];
+            const options = document.querySelectorAll('.option');
+            
+            options.forEach(option => option.classList.add('disabled'));
+            
+            if (selectedIndex === data.correct) {
+                options[selectedIndex].classList.add('correct');
+                feedback.className = 'feedback show correct';
+                feedback.innerHTML = '<i class="fas fa-check-circle"></i> Benar! Jawaban Anda tepat.';
+                score++;
+            } else {
+                options[selectedIndex].classList.add('incorrect');
+                options[data.correct].classList.add('correct');
+                feedback.className = 'feedback show incorrect';
+                feedback.innerHTML = '<i class="fas fa-times-circle"></i> Kurang tepat. Jawaban yang benar telah ditandai.';
+            }
+            
+            nextButton.classList.add('show');
+        }
+
+        function nextQuestion() {
+            currentQuestion++;
+            
+            if (currentQuestion < quizData.length) {
+                questionCard.style.animation = 'none';
+                setTimeout(() => {
+                    questionCard.style.animation = 'fadeIn 0.5s ease-out';
+                    loadQuestion();
+                }, 10);
+            } else {
+                showResults();
+            }
+        }
+
+        function showResults() {
+            questionCard.style.display = 'none';
+            resultCard.classList.add('show');
+            
+            const percentage = (score / quizData.length) * 100;
+            const resultIcon = document.getElementById('resultIcon');
+            const scoreDisplay = document.getElementById('scoreDisplay');
+            const scoreText = document.getElementById('scoreText');
+            
+            scoreDisplay.textContent = `${score}/${quizData.length}`;
+            
+            if (percentage >= 80) {
+                resultIcon.innerHTML = '<i class="fas fa-trophy" style="color: #f39c12;"></i>';
+                scoreText.textContent = 'Luar biasa! Anda menguasai tata bahasa dengan sangat baik!';
+            } else if (percentage >= 60) {
+                resultIcon.innerHTML = '<i class="fas fa-star" style="color: #3498db;"></i>';
+                scoreText.textContent = 'Bagus! Anda memiliki pemahaman yang baik tentang tata bahasa.';
+            } else {
+                resultIcon.innerHTML = '<i class="fas fa-book-reader" style="color: #e74c3c;"></i>';
+                scoreText.textContent = 'Terus belajar! Anda bisa melakukan lebih baik lagi.';
+            }
+        }
+
+        nextButton.addEventListener('click', nextQuestion);
+
+</script>
+</body>
+</html>

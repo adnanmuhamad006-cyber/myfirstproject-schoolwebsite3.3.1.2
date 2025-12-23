@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kuesioner Evaluasi Pembelajaran Bahasa Indonesia - MA Plus Al-Ittihaad</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #013a2e 0%, #f3f7f7 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #0ca95d 0%, #035628 100%);
+            color: white;
+            padding: 40px 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            font-size: 16px;
+            opacity: 0.95;
+        }
+
+        .form-content {
+            padding: 40px 30px;
+        }
+
+        .form-section {
+            margin-bottom: 35px;
+        }
+
+        .section-title {
+            font-size: 20px;
+            color: #060606;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #010101;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #6c6b6b;
+            font-weight: 500;
+        }
+
+        .required {
+            color: #e74c3c;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="number"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 15px;
+            transition: border-color 0.3s;
+        }
+
+        input[type="text"]:focus,
+        input[type="email"]:focus,
+        input[type="number"]:focus,
+        select:focus,
+        textarea:focus {
+            outline: none;
+            border-color: #1a6358;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .radio-group,
+        .checkbox-group {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .radio-option,
+        .checkbox-option {
+            display: flex;
+            align-items: center;
+            padding: 10px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .radio-option:hover,
+        .checkbox-option:hover {
+            background: #f8f9fa;
+            border-color: #0b5337;
+        }
+
+        .radio-option input,
+        .checkbox-option input {
+            margin-right: 10px;
+            cursor: pointer;
+        }
+
+        .rating-scale {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .rating-option {
+            flex: 1;
+            text-align: center;
+        }
+
+        .rating-option input[type="radio"] {
+            display: none;
+        }
+
+        .rating-label {
+            display: block;
+            padding: 15px 10px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 500;
+        }
+
+        .rating-option input[type="radio"]:checked + .rating-label {
+            background: #458d64;
+            color: white;
+            border-color: #2e7d64;
+        }
+
+        .rating-label:hover {
+            background: #f8f9fa;
+            border-color: #6d8980;
+        }
+
+        .scale-labels {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 5px;
+            font-size: 13px;
+            color: #6a6a6a;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #0ca95d 0%, #035628 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .submit-btn:active {
+            transform: translateY(0);
+        }
+
+        .success-message {
+            display: none;
+            background: #d4edda;
+            color: #155724;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 20px;
+            text-align: center;
+            border: 1px solid #c3e6cb;
+        }
+
+        .success-message.show {
+            display: block;
+        }
+
+        @media (max-width: 600px) {
+            .header h1 {
+                font-size: 24px;
+            }
+
+            .form-content {
+                padding: 30px 20px;
+            }
+
+            .rating-scale {
+                flex-wrap: wrap;
+            }
+
+            .rating-option {
+                min-width: 60px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Kuesioner Evaluasi Pembelajaran</h1>
+            <p>Bahasa Indonesia - MA Plus Al-Ittihaad</p>
+        </div>
+
+        <div class="form-content">
+            <form id="evaluationForm">
+                <!-- Personal Information -->
+                <div class="form-section">
+                    <h2 class="section-title">Informasi Pribadi Siswa</h2>
+                    
+                    <div class="form-group">
+                        <label>Nama Lengkap <span class="required">*</span></label>
+                        <input type="text" name="fullName" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Kelas <span class="required">*</span></label>
+                        <select name="class" required>
+                            <option value="">Pilih Kelas</option>
+                            <option value="X">Kelas X</option>
+                            <option value="XI">Kelas XI</option>
+                            <option value="XII">Kelas XII</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Email (Opsional)</label>
+                        <input type="email" name="email">
+                    </div>
+                </div>
+
+                <!-- Learning Experience -->
+                <div class="form-section">
+                    <h2 class="section-title">Pengalaman Pembelajaran</h2>
+                    
+                    <div class="form-group">
+                        <label>Bagaimana penilaian Anda terhadap metode pengajaran guru? <span class="required">*</span></label>
+                        <div class="rating-scale">
+                            <div class="rating-option">
+                                <input type="radio" id="teaching1" name="teachingMethod" value="1" required>
+                                <label for="teaching1" class="rating-label">1</label>
+                            </div>
+                            <div class="rating-option">
+                                <input type="radio" id="teaching2" name="teachingMethod" value="2">
+                                <label for="teaching2" class="rating-label">2</label>
+                            </div>
+                            <div class="rating-option">
+                                <input type="radio" id="teaching3" name="teachingMethod" value="3">
+                                <label for="teaching3" class="rating-label">3</label>
+                            </div>
+                            <div class="rating-option">
+                                <input type="radio" id="teaching4" name="teachingMethod" value="4">
+                                <label for="teaching4" class="rating-label">4</label>
+                            </div>
+                            <div class="rating-option">
+                                <input type="radio" id="teaching5" name="teachingMethod" value="5">
+                                <label for="teaching5" class="rating-label">5</label>
+                            </div>
+                        </div>
+                        <div class="scale-labels">
+                            <span>Kurang</span>
+                            <span>Sangat Baik</span>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Seberapa mudah Anda memahami materi yang diajarkan? <span class="required">*</span></label>
+                        <div class="rating-scale">
+                            <div class="rating-option">
+                                <input type="radio" id="understanding1" name="understanding" value="1" required>
+                                <label for="understanding1" class="rating-label">1</label>
+                            </div>
+                            <div class="rating-option">
+                                <input type="radio" id="understanding2" name="understanding" value="2">
+                                <label for="understanding2" class="rating-label">2</label>
+                            </div>
+                            <div class="rating-option">
+                                <input type="radio" id="understanding3" name="understanding" value="3">
+                                <label for="understanding3" class="rating-label">3</label>
+                            </div>
+                            <div class="rating-option">
+                                <input type="radio" id="understanding4" name="understanding" value="4">
+                                <label for="understanding4" class="rating-label">4</label>
+                            </div>
+                            <div class="rating-option">
+                                <input type="radio" id="understanding5" name="understanding" value="5">
+                                <label for="understanding5" class="rating-label">5</label>
+                            </div>
+                        </div>
+                        <div class="scale-labels">
+                            <span>Sulit</span>
+                            <span>Sangat Mudah</span>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Aspek pembelajaran mana yang paling Anda sukai? <span class="required">*</span></label>
+                        <div class="checkbox-group">
+                            <label class="checkbox-option">
+                                <input type="checkbox" name="favoriteAspects" value="membaca">
+                                <span>Membaca dan Pemahaman Teks</span>
+                            </label>
+                            <label class="checkbox-option">
+                                <input type="checkbox" name="favoriteAspects" value="menulis">
+                                <span>Menulis dan Karangan</span>
+                            </label>
+                            <label class="checkbox-option">
+                                <input type="checkbox" name="favoriteAspects" value="berbicara">
+                                <span>Berbicara dan Presentasi</span>
+                            </label>
+                            <label class="checkbox-option">
+                                <input type="checkbox" name="favoriteAspects" value="tatabahasa">
+                                <span>Tata Bahasa</span>
+                            </label>
+                            <label class="checkbox-option">
+                                <input type="checkbox" name="favoriteAspects" value="sastra">
+                                <span>Sastra Indonesia</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Learning Resources -->
+                <div class="form-section">
+                    <h2 class="section-title">Sumber Belajar</h2>
+                    
+                    <div class="form-group">
+                        <label>Apakah buku dan materi pembelajaran yang tersedia sudah memadai? <span class="required">*</span></label>
+                        <div class="radio-group">
+                            <label class="radio-option">
+                                <input type="radio" name="resources" value="sangat_memadai" required>
+                                <span>Sangat Memadai</span>
+                            </label>
+                            <label class="radio-option">
+                                <input type="radio" name="resources" value="memadai">
+                                <span>Memadai</span>
+                            </label>
+                            <label class="radio-option">
+                                <input type="radio" name="resources" value="kurang">
+                                <span>Kurang Memadai</span>
+                            </label>
+                            <label class="radio-option">
+                                <input type="radio" name="resources" value="tidak">
+                                <span>Tidak Memadai</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Berapa jam dalam seminggu Anda belajar Bahasa Indonesia di luar kelas? <span class="required">*</span></label>
+                        <input type="number" name="studyHours" min="0" max="40" required>
+                    </div>
+                </div>
+
+                <!-- Feedback -->
+                <div class="form-section">
+                    <h2 class="section-title">Saran dan Masukan</h2>
+                    
+                    <div class="form-group">
+                        <label>Apa saran Anda untuk meningkatkan pembelajaran Bahasa Indonesia?</label>
+                        <textarea name="suggestions" placeholder="Tuliskan saran Anda di sini..."></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Kendala apa yang Anda hadapi dalam pembelajaran Bahasa Indonesia?</label>
+                        <textarea name="challenges" placeholder="Tuliskan kendala yang Anda hadapi..."></textarea>
+                    </div>
+                </div>
+
+                <button type="submit" class="submit-btn">Kirim Kuesioner</button>
+                
+                <div class="success-message" id="successMessage">
+                    <h3>✓ Terima Kasih!</h3>
+                    <p>Kuesioner Anda telah berhasil dikirim.</p>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        const form = document.getElementById('evaluationForm');
+        const successMessage = document.getElementById('successMessage');
+
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Collect form data
+            const formData = new FormData(form);
+            const data = {};
+            
+            // Handle regular fields
+            for (let [key, value] of formData.entries()) {
+                if (key === 'favoriteAspects') {
+                    if (!data[key]) {
+                        data[key] = [];
+                    }
+                    data[key].push(value);
+                } else {
+                    data[key] = value;
+                }
+            }
+            
+            // Log the data (in a real application, this would be sent to a server)
+            console.log('Form Data:', data);
+            
+            // Show success message
+            successMessage.classList.add('show');
+            form.reset();
+            
+            // Scroll to success message
+            successMessage.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            
+            // Hide success message after 5 seconds
+            setTimeout(() => {
+                successMessage.classList.remove('show');
+            }, 5000);
+        });
+
+        // Add input validation feedback
+        const inputs = document.querySelectorAll('input[required], select[required], textarea[required]');
+        inputs.forEach(input => {
+            input.addEventListener('invalid', function() {
+                this.style.borderColor = '#e74c3c';
+            });
+            
+            input.addEventListener('input', function() {
+                if (this.validity.valid) {
+                    this.style.borderColor = '#667eea';
+                }
+            });
+        });
+    </script>
+</body>
+</html>
